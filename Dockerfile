@@ -20,7 +20,7 @@ WORKDIR "/src/src/AutoApprover.Worker"
 RUN dotnet publish "AutoApprover.Worker.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # --- Runtime Stage ----------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:11.0-azurelinux3.0-distroless@sha256:98f4f51594c825c8aa5801d866abdae469ed1778ddb2d08dffd6815b6412e711 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-azurelinux3.0-distroless@sha256:aeff876ba67f0c9dd42c85889b4c3ad0524d9ba2dc087a34a8ba21d9b091fd3c AS runtime
 WORKDIR /app
 
 # Nicht-root User für Container-Sicherheit (BSI IT-Grundschutz / DORA)
