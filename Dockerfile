@@ -4,7 +4,7 @@
 # ============================================================
 
 # --- Build Stage ------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:11.0-azurelinux4.0-aot@sha256:4d811e23192844841a2861ab6f2d8839cf7bede6183560754f3801e096f90b5f AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-azurelinux4.0-aot@sha256:836cc3d31b5fa2f3b5f76db5b3d80935f5c902107b2405b9bd5e4a2d96084b47 AS build
 WORKDIR /src
 
 # Projektdateien kopieren und restore (Layer-Caching für schnellere Builds)
