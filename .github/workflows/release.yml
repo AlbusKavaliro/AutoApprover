@@ -114,11 +114,9 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
 
       - name: Sign container image with Cosign
-        env:
-          COSIGN_EXPERIMENTAL: 1
+        # Cosign v3 uses the default signing config and picks up the GitHub
+        # Actions OIDC token automatically (requires id-token: write above).
+        # Passing --oidc-issuer/--oidc-client-id conflicts with that config.
         run: |
-          cosign sign ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }} \
-            --oidc-issuer https://token.actions.githubusercontent.com \
-            --oidc-client-id ${{ github.repository_owner }} \
-            --yes
+          cosign sign ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }} --yes
         if: ${{ github.event_name != 'pull_request' }}
